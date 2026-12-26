@@ -131,21 +131,13 @@
     };
   }
 
-  function injectSettingsButton() {
-    if (document.getElementById('gas-bridge-fab')) return;
-    var btn = document.createElement('button');
-    btn.id = 'gas-bridge-fab';
-    btn.title = 'Cấu hình URL Google Sheets API';
-    btn.textContent = '⚙ API';
-    btn.style.cssText =
-      'position:fixed;bottom:14px;right:14px;z-index:99999;padding:6px 11px;' +
-      'border-radius:999px;border:1px solid rgba(148,163,184,0.45);' +
-      'background:rgba(15,23,42,0.82);color:#f8fafc;font-size:11px;font-weight:600;' +
-      'cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.2);opacity:0.72;transition:opacity .2s;';
-    btn.onmouseenter = function () { btn.style.opacity = '1'; };
-    btn.onmouseleave = function () { btn.style.opacity = '0.72'; };
-    btn.onclick = function () { showConfigModal(''); };
-    document.body.appendChild(btn);
+  function checkSetupQueryParam() {
+    try {
+      var usp = new URLSearchParams(window.location.search);
+      if (usp.get('setup') === 'api') {
+        showConfigModal('');
+      }
+    } catch (e) {}
   }
 
   function callGasApi(apiUrl, action, args) {
@@ -313,8 +305,8 @@
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectSettingsButton);
+    document.addEventListener('DOMContentLoaded', checkSetupQueryParam);
   } else {
-    injectSettingsButton();
+    checkSetupQueryParam();
   }
 })();
